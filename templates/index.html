@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주식 정밀 분석 리포트</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        input[type="text"] {
+            width: 60%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #3498db;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .error {
+            color: #e74c3c;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .report-content {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        /* Markdown generated HTML styles */
+        .report-content h1, .report-content h2, .report-content h3 {
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .report-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .report-content th, .report-content td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .report-content th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+        .report-content blockquote {
+            border-left: 4px solid #3498db;
+            margin: 0;
+            padding: 10px 20px;
+            background-color: #f9f9f9;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 주식 정밀 분석 시스템</h1>
+    
+    <form method="POST" action="/" onsubmit="showLoading()">
+        <div class="search-box">
+            <input type="text" name="query" value="{{ query }}" placeholder="종목명 (예: 삼성전자, AAPL) 입력..." required>
+            <button type="submit" id="submitBtn">분석하기</button>
+        </div>
+    </form>
+    
+    <div id="loading" class="loading">
+        ⏳ 주가 데이터 및 뉴스를 수집하고 분석 중입니다. 잠시만 기다려주세요...
+    </div>
+
+    {% if error_msg %}
+    <div class="error">
+        ⚠️ {{ error_msg }}
+    </div>
+    {% endif %}
+
+    {% if result_html %}
+    <div class="report-content">
+        <!-- Markdown HTML Output -->
+        {{ result_html | safe }}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    function showLoading() {
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').innerText = '처리중...';
+    }
+</script>
+
+</body>
+</html>
