@@ -216,8 +216,14 @@ def analyze_stock(query):
     # 5. 마크다운 생성 및 저장
     md_content = generate_markdown(data)
     
-    with open(REPORT_FILE_PATH, 'w', encoding='utf-8') as f:
-        f.write(md_content)
+    try:
+        with open(REPORT_FILE_PATH, 'w', encoding='utf-8') as f:
+            f.write(md_content)
+    except PermissionError:
+        # Vercel 등 읽기 전용 서버리스 환경에서는 파일 저장 생략
+        pass
+    except Exception as e:
+        print(f"Report save error: {e}")
         
     data['md_content'] = md_content
     return data
